@@ -1,0 +1,1565 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MovieMatch — Discover Your Next Film</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#09090c;
+  --surface:#121116;
+  --surface2:#1b171c;
+  --red:#c51f3e;
+  --red2:#ed3150;
+  --gold:#e5bd79;
+  --white:#f7f3f0;
+  --muted:#aaa1a5;
+  --line:#ffffff17;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(ellipse at 10% 0%,#48101d55,transparent 35%),
+  var(--bg);
+  color:var(--white);
+  font:14px 'Be Vietnam Pro',sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+
+header{
+  height:76px;padding:0 6%;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  background:#09090cf2;backdrop-filter:blur(18px);
+  position:sticky;top:0;z-index:50;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:2px}
+.logo span{color:var(--red2)}
+.header-nav{display:flex;align-items:center;gap:10px}
+.header-nav button,.btn{
+  padding:10px 17px;border:1px solid #ffffff25;
+  background:#ffffff08;color:white;border-radius:6px;
+  transition:.2s;
+}
+.header-nav button:hover,.btn:hover{
+  border-color:var(--red2);background:#9e1832;
+}
+.btn.primary{
+  background:linear-gradient(110deg,#a71330,#e52b4b);
+  border:0;box-shadow:0 5px 25px #bd183533;
+}
+.btn.small{padding:8px 12px;font-size:12px}
+#message{
+  width:min(1200px,92%);margin:14px auto;
+  color:#ff8293;min-height:20px;
+}
+#message.success{color:#8fd6a8}
+
+/* Landing */
+.landing{
+  width:min(1400px,92%);min-height:570px;margin:30px auto 60px;
+  padding:clamp(35px,7vw,95px);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+  border:1px solid #762538;
+  background:
+    linear-gradient(90deg,#09090cf5 0%,#10090df0 48%,#1c0a12a8 100%),
+    radial-gradient(ellipse at 82% 45%,#a51a3d88,transparent 38%);
+}
+.landing:after{
+  content:"";position:absolute;width:480px;height:480px;
+  right:-80px;top:40px;border-radius:50%;
+  background:#bd1835;filter:blur(150px);opacity:.28;
+}
+.hero-content{position:relative;z-index:2;max-width:690px}
+.eyebrow{
+  color:var(--gold);letter-spacing:4px;font-size:11px;
+  font-weight:700;text-transform:uppercase;
+}
+.landing h1{
+  font:clamp(55px,9vw,108px)/.98 'Playfair Display',serif;
+  margin:25px 0;color:#f5e8e8;letter-spacing:-3px;
+}
+.landing h1 span{color:var(--red2)}
+.landing p{max-width:520px;color:#c1b6b9;font-size:16px;line-height:1.9}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-note{margin-top:22px;color:#8f858a;font-size:12px}
+
+/* Auth */
+.auth-wrap{
+  min-height:calc(100vh - 76px);
+  display:grid;place-items:center;padding:35px 16px;
+}
+.auth-card{
+  width:min(460px,100%);padding:40px;
+  background:linear-gradient(145deg,#21141a,#111014);
+  border:1px solid #682536;border-radius:12px;
+  box-shadow:0 25px 80px #0009;
+}
+.auth-card .eyebrow{text-align:center}
+.auth-card h1{
+  text-align:center;font:36px 'Playfair Display',serif;
+  margin:15px 0 8px;
+}
+.auth-card>p{text-align:center;color:var(--muted);font-size:13px}
+.auth-card form{display:grid;gap:15px;margin-top:28px}
+.field label{display:block;color:#c9bec1;font-size:12px;margin-bottom:7px}
+.field input{
+  width:100%;padding:14px 15px;border-radius:6px;
+  background:#0d0c10;border:1px solid #59303b;color:white;
+  outline:none;
+}
+.field input:focus{border-color:var(--red2)}
+.auth-card form button{width:100%;padding:14px}
+.auth-switch{text-align:center;margin-top:23px;color:var(--muted);font-size:13px}
+.auth-switch button{
+  color:var(--gold);background:none;border:0;font-weight:700;
+}
+.back-link{
+  display:block;text-align:center;margin-top:16px;
+  color:#aaa1a5;font-size:12px;cursor:pointer;
+}
+
+/* Main */
+#home{width:min(1400px,92%);margin:30px auto 70px}
+.welcome{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;flex-wrap:wrap;padding:22px 25px;
+  background:linear-gradient(110deg,#37101e,#171217);
+  border:1px solid #67303b;border-radius:9px;
+}
+.welcome h2{font:25px 'Playfair Display',serif;margin:0}
+.welcome p{margin:5px 0 0;color:var(--muted);font-size:12px}
+#accountInfo{color:var(--gold);font-size:12px}
+.main-nav{
+  display:flex;gap:8px;flex-wrap:wrap;
+  margin:25px 0;padding-bottom:17px;border-bottom:1px solid var(--line);
+}
+.main-nav button,.chip{
+  border:1px solid #ffffff20;background:#151318;color:#c9c0c3;
+  border-radius:30px;padding:9px 17px;font-size:12px;
+}
+.main-nav button.active,.chip.active{
+  background:#a81734;border-color:#d72c49;color:white;
+}
+.search-area{max-width:850px;margin:30px auto 25px;position:relative}
+#searchForm{display:flex;gap:10px}
+#q{
+  flex:1;min-width:0;padding:16px 19px;
+  color:white;background:#171419;border:1px solid #69303c;
+  border-radius:7px;outline:none;
+}
+#q:focus{border-color:var(--red2)}
+#choices{
+  position:absolute;top:calc(100% + 5px);left:0;right:0;
+  z-index:30;background:#171419;border:1px solid #71303c;
+  border-radius:8px;overflow:auto;max-height:400px;
+  box-shadow:0 15px 40px #000b;
+}
+.suggestion{
+  width:100%;display:flex;align-items:center;gap:12px;
+  padding:9px 13px;border:0;border-bottom:1px solid var(--line);
+  color:white;background:transparent;text-align:left;
+}
+.suggestion:hover{background:#421322}
+.suggestion img{width:38px;height:54px;object-fit:cover}
+.suggestion small{margin-left:auto;color:var(--gold)}
+.section{margin:45px 0}
+.section-heading{
+  display:flex;align-items:end;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;margin-bottom:20px;
+}
+.section-heading h2{
+  font:clamp(25px,4vw,34px) 'Playfair Display',serif;
+  margin:0;
+}
+.section-heading p{color:var(--muted);font-size:12px;margin:6px 0 0}
+.period-tabs,.filter-row{display:flex;gap:8px;flex-wrap:wrap}
+.period-tabs button,.filter-row button{
+  padding:8px 14px;border-radius:5px;
+  color:#c9bec1;background:#171419;border:1px solid #ffffff20;
+  font-size:12px;
+}
+.period-tabs button.active,.filter-row button.active{
+  background:#a81734;border-color:var(--red2);color:white;
+}
+.trend-grid{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;
+}
+.trend-card{position:relative;min-width:0;cursor:pointer}
+.trend-poster{
+  position:relative;aspect-ratio:2/3;overflow:hidden;
+  background:#21151a;border:1px solid #ffffff17;border-radius:7px;
+}
+.trend-poster img{width:100%;height:100%;object-fit:cover;transition:.35s}
+.trend-card:hover img{transform:scale(1.06)}
+.rank{
+  position:absolute;left:9px;top:9px;
+  background:#b51937;color:white;padding:5px 10px;
+  font-weight:800;font-size:15px;border-radius:4px;
+}
+.trend-card h3{font-size:12px;line-height:1.5;margin:9px 0 3px}
+.trend-card small{color:var(--gold);font-size:11px}
+.filter-panel{
+  padding:22px;background:#151318;border:1px solid #ffffff18;
+  border-radius:8px;
+}
+.filter-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.filter-label{width:100px;color:var(--muted);font-size:12px}
+.filter-line select{
+  padding:10px 13px;background:#0e0d11;color:white;
+  border:1px solid #56303a;border-radius:5px;
+}
+#stats{color:var(--muted);font-size:12px;margin:15px 0}
+.movie-grid{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;
+}
+.movie-card{
+  min-width:0;background:linear-gradient(145deg,#21171c,#111014);
+  border:1px solid #ffffff17;border-radius:7px;overflow:hidden;
+  transition:.25s;
+}
+.movie-card:hover{transform:translateY(-5px);border-color:#b92948;box-shadow:0 15px 35px #0007}
+.movie-poster{
+  aspect-ratio:2/3;position:relative;overflow:hidden;background:#25151c;
+}
+.movie-poster img{width:100%;height:100%;object-fit:cover;display:block}
+.movie-info{padding:12px}
+.movie-info h3{font-size:13px;line-height:1.5;margin:0 0 7px}
+.movie-meta{font-size:11px;color:var(--muted);line-height:1.8}
+.movie-meta strong{color:var(--gold)}
+.movie-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
+.movie-actions button,.movie-actions select{
+  flex:1;min-width:0;padding:7px 5px;font-size:10px;
+  color:#eee;background:#211a20;border:1px solid #ffffff20;border-radius:4px;
+}
+.movie-actions button:hover{background:#9e1832;border-color:var(--red2)}
+.empty{
+  grid-column:1/-1;padding:45px 20px;text-align:center;
+  background:#151318;border:1px dashed #67303b;border-radius:8px;
+  color:var(--muted);font-size:13px;
+}
+footer{
+  border-top:1px solid var(--line);padding:35px 15px;
+  text-align:center;color:#81777c;font-size:11px;line-height:2;
+}
+footer strong{color:#c8b8bd}
+@media(max-width:1050px){
+  .movie-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .trend-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  header{height:auto;min-height:68px;padding:12px 4%;gap:10px}
+  .logo{font-size:18px}
+  .header-nav{gap:5px}
+  .header-nav button{padding:8px 10px;font-size:11px}
+  .landing{min-height:480px;padding:30px 23px}
+  .landing h1{letter-spacing:-2px}
+  .landing p{font-size:14px}
+  .auth-card{padding:28px 22px}
+  #home{width:92%}
+  .movie-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .trend-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .movie-info{padding:9px}
+  .movie-actions button,.movie-actions select{font-size:9px}
+  #searchForm{flex-wrap:wrap}
+  #searchForm button{width:100%}
+  .filter-label{width:100%}
+}
+/* History */
+.history-list{
+  display:grid;
+  gap:12px;
+}
+.history-item{
+  padding:17px 20px;
+  background:linear-gradient(120deg,#21171c,#121116);
+  border:1px solid #ffffff1c;
+  border-left:3px solid var(--red);
+  border-radius:7px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.history-item strong{color:var(--white);font-size:13px}
+.history-item small{display:block;color:var(--muted);margin-top:6px}
+.history-type{color:var(--gold);font-size:11px}
+@media(max-width:650px){
+  .history-item{align-items:flex-start;flex-direction:column}
+}
+/* MOVIE DETAIL PAGE */
+#movieDetail{
+  width:min(1400px,92%);
+  margin:30px auto 70px;
+}
+
+.detail-back{
+  margin-bottom:20px;
+}
+
+.detail-hero{
+  position:relative;
+  min-height:390px;
+  overflow:hidden;
+  border:1px solid #71303c;
+  border-radius:10px;
+  background:#171217;
+}
+
+.detail-backdrop{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.42;
+}
+
+.detail-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#09090cf5 0%,#09090cbb 55%,#09090c55 100%);
+}
+
+.detail-content{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  gap:35px;
+  padding:40px;
+  min-height:390px;
+}
+
+.detail-poster{
+  width:220px;
+  flex-shrink:0;
+  border-radius:8px;
+  border:1px solid #ffffff30;
+  box-shadow:0 15px 40px #0009;
+}
+
+.detail-info{max-width:750px}
+.detail-info .eyebrow{margin-bottom:12px}
+.detail-info h1{
+  font:clamp(30px,5vw,48px) 'Playfair Display',serif;
+  margin:0 0 15px;
+}
+.detail-meta{
+  color:var(--gold);
+  line-height:2;
+  font-size:13px;
+}
+.detail-overview{
+  color:#ddd2d5;
+  line-height:1.9;
+  font-size:14px;
+  margin-top:18px;
+}
+.detail-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:22px;
+}
+.detail-body{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:25px;
+  margin-top:35px;
+}
+.detail-panel{
+  padding:25px;
+  background:#151318;
+  border:1px solid #ffffff1c;
+  border-radius:8px;
+}
+.detail-panel h2{
+  font:25px 'Playfair Display',serif;
+  margin:0 0 18px;
+}
+.detail-trailer{
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  border-radius:7px;
+  background:#08080a;
+}
+.detail-no-trailer{
+  padding:45px 20px;
+  text-align:center;
+  color:var(--muted);
+  background:#0e0d11;
+  border-radius:7px;
+}
+.movie-clickable{cursor:pointer}
+.movie-clickable:hover{filter:brightness(1.12)}
+.detail-loading{
+  padding:70px 20px;
+  text-align:center;
+  color:var(--gold);
+  background:#151318;
+  border:1px solid #ffffff1c;
+  border-radius:8px;
+}
+@media(max-width:700px){
+  .detail-content{
+    flex-direction:column;
+    align-items:flex-start;
+    padding:25px;
+  }
+  .detail-poster{width:155px}
+  .detail-hero,.detail-content{min-height:0}
+  .detail-info h1{font-size:30px}
+}
+
+.history-title{
+  display:block;
+  width:fit-content;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--white);
+  font:600 14px 'Be Vietnam Pro',sans-serif;
+  text-align:left;
+  cursor:pointer;
+}
+
+.history-title:hover{
+  color:var(--gold);
+}
+
+.history-info{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+.history-info small{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.history-poster{
+  width:65px;
+  height:95px;
+  object-fit:cover;
+  border-radius:5px;
+  flex-shrink:0;
+  cursor:pointer;
+}
+
+.history-search-icon{
+  width:65px;
+  height:95px;
+  display:grid;
+  place-items:center;
+  background:#292329;
+  color:var(--gold);
+  font-size:30px;
+  border-radius:5px;
+  flex-shrink:0;
+}
+
+.history-item{
+  flex-direction:row;
+}
+
+@media(max-width:650px){
+  .history-item{
+    align-items:center;
+    flex-direction:row;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+<header>
+  <a class="logo" href="#" onclick="goLanding()">MOVIE<span>MATCH</span></a>
+  <nav class="header-nav" id="bar">
+    <button onclick="showPage('login')">Đăng nhập</button>
+    <button class="btn primary" onclick="showPage('register')">Đăng ký</button>
+  </nav>
+</header>
+
+<div id="message" role="alert"></div>
+
+<!-- LANDING -->
+<section id="landing" class="landing">
+  <div class="hero-content">
+    <div class="eyebrow">The cinema experience · DA4</div>
+    <h1 id="dailyTitle">Thứ 5<span> xem gì?</span></h1>
+    <p>
+      Không chỉ là tìm một bộ phim. Hãy khám phá những câu chuyện,
+      cảm xúc và thế giới điện ảnh tiếp theo dành cho bạn.
+    </p>
+    <div class="hero-buttons">
+      <button class="btn primary" onclick="enter('guest')">Khám phá với tư cách khách →</button>
+      <button class="btn" onclick="showPage('login')">Đăng nhập</button>
+      <button class="btn" onclick="showPage('register')">Tạo tài khoản</button>
+    </div>
+    <div class="hero-note">DISCOVER · EXPLORE · EXPERIENCE</div>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section id="loginPage" class="auth-wrap" hidden>
+  <div class="auth-card">
+    <div class="eyebrow">Welcome back</div>
+    <h1>Đăng nhập</h1>
+    <p>Tiếp tục hành trình khám phá điện ảnh của bạn.</p>
+    <form id="loginForm">
+      <div class="field">
+        <label>Tên đăng nhập</label>
+        <input id="loginName" maxlength="50" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label>Mật khẩu</label>
+        <input id="loginPassword" type="password" minlength="8" autocomplete="current-password" required>
+      </div>
+      <button class="btn primary" type="submit">ĐĂNG NHẬP</button>
+    </form>
+    <div class="auth-switch">Chưa có tài khoản?
+      <button onclick="showPage('register')">Đăng ký ngay</button>
+    </div>
+    <span class="back-link" onclick="goLanding()">← Trở về trang giới thiệu</span>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="registerPage" class="auth-wrap" hidden>
+  <div class="auth-card">
+    <div class="eyebrow">Join MovieMatch</div>
+    <h1>Tạo tài khoản</h1>
+    <p>Lưu lại những bộ phim bạn yêu thích.</p>
+    <form id="registerForm">
+      <div class="field">
+        <label>Tên đăng ký</label>
+        <input id="registerName" maxlength="50" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label>Mật khẩu</label>
+        <input id="registerPassword" type="password" minlength="8" autocomplete="new-password" required>
+      </div>
+      <button class="btn primary" type="submit">TẠO TÀI KHOẢN</button>
+    </form>
+    <div class="auth-switch">Đã có tài khoản?
+      <button onclick="showPage('login')">Đăng nhập</button>
+    </div>
+    <span class="back-link" onclick="goLanding()">← Trở về trang giới thiệu</span>
+  </div>
+</section>
+
+<!-- HOME -->
+<main id="home" hidden>
+  <section class="welcome">
+    <div>
+      <h2 id="welcomeTitle">Chào mừng đến MovieMatch</h2>
+      <p id="welcomeSub">Khám phá thế giới điện ảnh.</p>
+    </div>
+    <div id="accountInfo"></div>
+  </section>
+
+  <nav class="main-nav" id="mainNav">
+    <button class="active" data-view="discover">Khám phá</button>
+    <button data-view="popular">Phổ biến</button>
+    <button data-view="history" class="member-only" hidden>Lịch sử</button>
+    <button data-view="saved" class="member-only" hidden>Phim đã lưu</button>
+  </nav>
+
+  <div class="search-area">
+    <form id="searchForm">
+      <input id="q" maxlength="300" autocomplete="off"
+        placeholder="Tìm kiếm tên phim... Ví dụ: Toy Story">
+      <button class="btn primary" type="submit">TÌM KIẾM</button>
+    </form>
+    <div id="choices" hidden></div>
+  </div>
+
+  <!-- TRENDING -->
+  <section class="section" id="trendingSection">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">What's hot</div>
+        <h2>Phim thịnh hành</h2>
+        <p id="trendDescription">Những bộ phim được đánh giá nhiều nhất trong khoảng thời gian.</p>
+      </div>
+      <div class="period-tabs">
+        <button data-period="day">Hôm nay</button>
+        <button data-period="week" class="active">Tuần này</button>
+        <button data-period="month">Tháng này</button>
+      </div>
+    </div>
+    <div id="trendingGrid" class="trend-grid"></div>
+  </section>
+
+  <!-- FILTER -->
+  <section class="section" id="filterSection">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">Find your genre</div>
+        <h2>Khám phá phim</h2>
+        <p>Lọc phim theo thể loại, năm phát hành và cách sắp xếp.</p>
+      </div>
+    </div>
+    <div class="filter-panel">
+      <div class="filter-line">
+        <span class="filter-label">Thể loại</span>
+        <select id="genreFilter"><option value="">Tất cả thể loại</option></select>
+      </div>
+      <div class="filter-line">
+        <span class="filter-label">Năm phát hành</span>
+        <select id="yearFilter"><option value="">Tất cả năm</option></select>
+      </div>
+      <div class="filter-line">
+        <span class="filter-label">Sắp xếp</span>
+        <select id="sortFilter">
+          <option value="popular">Độ phổ biến</option>
+          <option value="rating">Đánh giá cao</option>
+          <option value="newest">Mới phát hành</option>
+        </select>
+        <button class="btn primary small" onclick="loadCatalog()">ÁP DỤNG</button>
+        <button class="btn small" onclick="resetFilters()">Đặt lại</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOVIES -->
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">Movie collection</div>
+        <h2 id="heading">Dành cho bạn</h2>
+        <p id="sectionDescription">Khám phá những bộ phim nổi bật từ thư viện MovieMatch.</p>
+      </div>
+    </div>
+    <p id="stats"></p>
+    <div id="grid" class="movie-grid"></div>
+  </section>
+</main>
+<!-- MOVIE DETAIL -->
+<main id="movieDetail" hidden>
+  <button class="btn detail-back" onclick="backToMovies()">
+    ← Quay lại danh sách phim
+  </button>
+
+  <div id="detailContent">
+    <div class="detail-loading">Đang tải thông tin phim...</div>
+  </div>
+</main>
+
+<footer>
+  <strong>MOVIEMATCH · THE CINEMA EXPERIENCE</strong><br>
+  Dữ liệu phim: MovieLens · GroupLens, University of Minnesota.<br>
+  Poster và thông tin phim được cung cấp bởi TMDB.<br>
+  This product uses the TMDB API but is not endorsed or certified by TMDB.
+</footer>
+
+<script>
+const el = id => document.getElementById(id);
+function updateDailyTitle(){
+  const days = [
+    "Chủ nhật",
+    "Thứ 2",
+    "Thứ 3",
+    "Thứ 4",
+    "Thứ 5",
+    "Thứ 6",
+    "Thứ 7"
+  ];
+
+  const today = days[new Date().getDay()];
+
+  el("dailyTitle").innerHTML = `${today}<span> xem gì?</span>`;
+}
+let user = "";
+let isGuest = true;
+let loginWeekday = sessionStorage.getItem("loginWeekday") || "";
+
+function getLoginWeekday(){
+  const days = [
+    "Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4",
+    "Thứ 5", "Thứ 6", "Thứ 7"
+  ];
+
+  return days[new Date().getDay()];
+}
+let saved = [];
+let currentPeriod = "week";
+let currentResults = [];
+let suggestTimer = null;
+let activeView = "discover";
+
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[ch]));
+
+function posterURL(movie){
+  return movie.poster_url || "";
+}
+
+function posterHTML(movie){
+  const url = posterURL(movie);
+  if(url){
+    return `<img loading="lazy" src="${escapeHTML(url)}" alt="${escapeHTML(movie.title)}"
+      onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+      <div hidden class="poster-fallback">🎬</div>`;
+  }
+  return `<div class="poster-fallback" style="height:100%;display:grid;place-items:center">🎬</div>`;
+}
+
+async function api(path, options = {}){
+  const response = await fetch(path, {
+    credentials:"same-origin",
+    ...options,
+    headers:{
+      ...(options.body ? {"Content-Type":"application/json"} : {}),
+      ...(options.headers || {})
+    }
+  });
+
+  const data = await response.json().catch(() => null);
+
+  if(!response.ok){
+    let detail = data?.detail;
+    if(Array.isArray(detail)){
+      detail = detail.map(x => x.msg || "Dữ liệu không hợp lệ").join("; ");
+    }
+    throw new Error(detail || "Đã xảy ra lỗi. Vui lòng thử lại.");
+  }
+  return data;
+}
+
+function showMessage(text, success=false){
+  el("message").textContent = text || "";
+  el("message").className = success ? "success" : "";
+  if(text){
+    window.clearTimeout(showMessage.timer);
+    showMessage.timer = window.setTimeout(() => {
+      el("message").textContent = "";
+      el("message").className = "";
+    }, 4500);
+  }
+}
+
+function showPage(page){
+    if(page === "landing"){
+    updateDailyTitle();
+  }
+  el("landing").hidden = page !== "landing";
+  el("loginPage").hidden = page !== "login";
+  el("registerPage").hidden = page !== "register";
+  el("home").hidden = true;
+  el("movieDetail").hidden = true;
+  el("bar").innerHTML = page === "landing"
+    ? `<button onclick="showPage('login')">Đăng nhập</button>
+       <button class="btn primary" onclick="showPage('register')">Đăng ký</button>`
+    : `<button onclick="goLanding()">Trang chủ</button>`;
+  showMessage("");
+  window.scrollTo(0,0);
+}
+
+function goLanding(){
+  showPage("landing");
+}
+
+async function enter(mode, data = {}){
+  try{
+    await api(`/access/${mode}`, {
+      method:"POST",
+      body:JSON.stringify({
+        name:data.name || "",
+        password:data.password || ""
+      })
+    });
+
+    if(mode === "login"){
+      loginWeekday = getLoginWeekday();
+      sessionStorage.setItem("loginWeekday", loginWeekday);
+    }
+
+    await loadAccount();
+    showMessage("", true);
+
+  }catch(error){
+    showMessage(error.message);
+  }
+}
+
+async function loadAccount(){
+  try{
+    const me = await api("/me");
+    user = me.name || "";
+    isGuest = me.guest;
+
+    el("landing").hidden = true;
+    el("loginPage").hidden = true;
+    el("registerPage").hidden = true;
+    el("home").hidden = false;
+
+    el("welcomeTitle").textContent = isGuest
+      ? "Chào mừng bạn đến MovieMatch"
+      : `Xin chào, ${user}`;
+   el("welcomeSub").textContent = isGuest
+  ? "Bạn đang trải nghiệm với tư cách khách."
+  : `${loginWeekday || getLoginWeekday()} xem gì? — Khám phá thế giới điện ảnh cùng MovieMatch.`;
+    el("accountInfo").textContent = isGuest
+      ? "GUEST MODE"
+      : "MEMBER · " + user.toUpperCase();
+
+    document.querySelectorAll(".member-only").forEach(node => {
+      node.hidden = isGuest;
+    });
+
+    el("bar").innerHTML = isGuest
+      ? `<button onclick="logout()">Thoát khách</button>
+         <button class="btn primary" onclick="showPage('login')">Đăng nhập</button>`
+      : `<button onclick="logout()">Đăng xuất</button>`;
+
+    await Promise.all([
+      loadFilters(),
+      loadTrending("week"),
+      loadCatalog()
+    ]);
+    window.scrollTo(0,0);
+  }catch(error){
+    showMessage(error.message);
+    showPage("landing");
+  }
+}
+
+el("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  await enter("login",{
+    name:el("loginName").value,
+    password:el("loginPassword").value
+  });
+});
+
+el("registerForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  await enter("register",{
+    name:el("registerName").value,
+    password:el("registerPassword").value
+  });
+});
+async function logout(){
+  try{
+    await api("/logout",{method:"POST"});
+  }catch(error){}
+
+  sessionStorage.removeItem("loginWeekday");
+  loginWeekday = "";
+
+  user="";
+  isGuest=true;
+  saved=[];
+  goLanding();
+}
+async function loadFilters(){
+  try{
+    const data = await api("/filters");
+    el("genreFilter").innerHTML =
+      `<option value="">Tất cả thể loại</option>` +
+      (data.genres || []).map(g =>
+        `<option value="${escapeHTML(g)}">${escapeHTML(g)}</option>`
+      ).join("");
+
+    el("yearFilter").innerHTML =
+      `<option value="">Tất cả năm</option>` +
+      (data.years || []).map(y =>
+        `<option value="${Number(y)}">${Number(y)}</option>`
+      ).join("");
+  }catch(error){
+    showMessage("Không tải được bộ lọc: " + error.message);
+  }
+}
+
+async function loadTrending(period){
+  currentPeriod = period;
+  document.querySelectorAll("[data-period]").forEach(button => {
+    button.classList.toggle("active",button.dataset.period === period);
+  });
+
+  const labels = {
+    day:"trong ngày dữ liệu gần nhất",
+    week:"trong 7 ngày dữ liệu gần nhất",
+    month:"trong 30 ngày dữ liệu gần nhất"
+  };
+  el("trendDescription").textContent =
+    "Lượt đánh giá được tính theo " + labels[period] + ".";
+
+  el("trendingGrid").innerHTML = `<div class="empty">Đang tải dữ liệu...</div>`;
+
+  try{
+    const movies = await api(`/trending?period=${period}`);
+    if(!movies.length){
+      el("trendingGrid").innerHTML =
+        `<div class="empty">Chưa có lượt đánh giá trong khoảng thời gian này.</div>`;
+      return;
+    }
+
+    el("trendingGrid").innerHTML = movies.map((m,index) => `
+      <div class="trend-card" onclick="openMovie(${Number(m.id)})">
+        <div class="trend-poster">
+          ${posterHTML(m)}
+          <span class="rank">#${index+1}</span>
+        </div>
+        <h3>${escapeHTML(m.title)}</h3>
+        <small>★ ${Number(m.average_rating || 0).toFixed(1)} · ${Number(m.count || 0)} lượt đánh giá</small>
+      </div>
+    `).join("");
+  }catch(error){
+    el("trendingGrid").innerHTML =
+      `<div class="empty">Không thể tải phim thịnh hành: ${escapeHTML(error.message)}</div>`;
+  }
+}
+
+async function loadCatalog(){
+  const genre = el("genreFilter").value;
+  const year = el("yearFilter").value;
+  const sort = el("sortFilter").value;
+
+  const params = new URLSearchParams({sort,limit:"48"});
+  if(genre) params.set("genre",genre);
+  if(year) params.set("year",year);
+
+  activeView = "discover";
+  setActiveNav("discover");
+  showViewSections("discover");
+
+  el("heading").textContent = "Khám phá điện ảnh";
+  el("sectionDescription").textContent =
+    "Danh sách phim theo bộ lọc bạn lựa chọn.";
+  el("grid").innerHTML =
+    `<div class="empty">Đang tải phim...</div>`;
+
+  try{
+    const movies = await api(`/catalog?${params.toString()}`);
+    currentResults = movies;
+    renderMovies(movies);
+  }catch(error){
+    el("grid").innerHTML =
+      `<div class="empty">${escapeHTML(error.message)}</div>`;
+  }
+}
+function showViewSections(view){
+  const isDiscover = view === "discover";
+
+  el("trendingSection").hidden = !isDiscover;
+  el("filterSection").hidden = !isDiscover;
+}
+
+async function showPopular(){
+  activeView = "popular";
+  setActiveNav("popular");
+  showViewSections("popular");
+
+  el("heading").textContent = "Phim phổ biến";
+  el("sectionDescription").textContent =
+    "Những bộ phim nổi bật theo lượt đánh giá trong khoảng thời gian.";
+  el("grid").innerHTML =
+    `<div class="empty">Đang tải phim phổ biến...</div>`;
+
+  try{
+    const movies = await api(`/trending?period=${currentPeriod}`);
+    currentResults = movies;
+    renderMovies(movies);
+  }catch(error){
+    el("grid").innerHTML =
+      `<div class="empty">${escapeHTML(error.message)}</div>`;
+  }
+}
+
+function resetFilters(){
+  el("genreFilter").value="";
+  el("yearFilter").value="";
+  el("sortFilter").value="popular";
+  loadCatalog();
+}
+
+function renderMovies(movies){
+  el("stats").textContent = `${movies.length} bộ phim`;
+  if(!movies.length){
+    el("grid").innerHTML =
+      `<div class="empty">Không tìm thấy phim phù hợp.</div>`;
+    return;
+  }
+
+  el("grid").innerHTML = movies.map(movieCard).join("");
+}
+el("grid").addEventListener("click", event => {
+  const target = event.target.closest("[data-open-movie]");
+  if(!target) return;
+
+  const id = Number(target.dataset.openMovie);
+
+  if(Number.isInteger(id) && id > 0){
+    openMovie(id);
+  }
+});
+
+function movieCard(m){
+  const id = Number(m.id ?? m.movie_id);
+  const genres = (m.genres || "").replaceAll("|"," · ");
+
+  return `
+    <article class="movie-card">
+      <div class="movie-poster movie-clickable"
+           data-open-movie="${id}"
+           title="Xem giới thiệu phim">
+        ${posterHTML(m)}
+      </div>
+
+      <div class="movie-info">
+        <h3 class="movie-clickable"
+            data-open-movie="${id}"
+            title="Xem giới thiệu phim">
+          ${escapeHTML(m.title)}
+        </h3>
+
+        <div class="movie-meta">
+          ${escapeHTML(m.release_year || "Chưa rõ năm")}<br>
+          <strong>★ ${Number(m.average_rating || 0).toFixed(1)}</strong>
+          · ${Number(m.count || 0)} lượt đánh giá
+          <br>${escapeHTML(genres)}
+        </div>
+
+        <div class="movie-actions">
+          <button onclick="showSimilar(${id})">Tương tự</button>
+
+          ${!isGuest ? `
+            <button onclick="toggleLike(${id})">♡ Lưu</button>
+
+            <select aria-label="Đánh giá phim"
+              onchange="rateMovie(${id},this.value);this.value=''">
+              <option value="">★ Đánh giá</option>
+              <option value="0.5">0.5</option>
+              <option value="1">1</option>
+              <option value="1.5">1.5</option>
+              <option value="2">2</option>
+              <option value="2.5">2.5</option>
+              <option value="3">3</option>
+              <option value="3.5">3.5</option>
+              <option value="4">4</option>
+              <option value="4.5">4.5</option>
+              <option value="5">5</option>
+            </select>
+          ` : ""}
+        </div>
+      </div>
+    </article>
+  `;
+}
+function setActiveNav(view){
+  document.querySelectorAll("#mainNav button").forEach(button => {
+    button.classList.toggle("active",button.dataset.view === view);
+  });
+}
+
+async function searchMovies(query, saveHistory = true){
+  const q = String(query || "").trim();
+  if(!q) return;
+
+  activeView = "search";
+  showViewSections("search");
+
+  el("choices").hidden = true;
+  el("heading").textContent = `Kết quả tìm kiếm: ${q}`;
+  el("sectionDescription").textContent =
+    "Kết quả từ thư viện phim MovieMatch.";
+  el("grid").innerHTML =
+    `<div class="empty">Đang tìm kiếm...</div>`;
+
+  try{
+    const movies = await api(`/search?q=${encodeURIComponent(q)}`);
+    currentResults = movies;
+    renderMovies(movies);
+    setActiveNav("");
+
+    if(saveHistory && !isGuest){
+      await api("/history",{
+        method:"POST",
+        body:JSON.stringify({q,movie_id:null})
+      });
+    }
+  }catch(error){
+    el("grid").innerHTML =
+      `<div class="empty">${escapeHTML(error.message)}</div>`;
+  }
+}
+
+el("searchForm").addEventListener("submit",event => {
+  event.preventDefault();
+  searchMovies(el("q").value);
+});
+
+el("q").addEventListener("input", () => {
+  clearTimeout(suggestTimer);
+
+  const q = el("q").value.trim();
+
+  if(q.length < 2){
+    el("choices").hidden = true;
+    return;
+  }
+
+  suggestTimer = setTimeout(async () => {
+    try{
+      const items = await api(`/suggest?q=${encodeURIComponent(q)}`);
+
+      if(!items.length){
+        el("choices").hidden = true;
+        return;
+      }
+
+      el("choices").innerHTML = items.map(m => `
+        <button
+          type="button"
+          class="suggestion"
+          data-suggestion-id="${Number(m.id)}"
+          data-suggestion-title="${escapeHTML(m.title)}">
+
+          ${m.poster_url
+            ? `<img src="${escapeHTML(m.poster_url)}" alt="">`
+            : ""}
+
+          <span>${escapeHTML(m.title)}</span>
+          <small>${escapeHTML(m.release_year || "")}</small>
+        </button>
+      `).join("");
+
+      el("choices").hidden = false;
+
+    }catch(error){
+      console.error("Lỗi gợi ý tìm kiếm:", error);
+      el("choices").hidden = true;
+    }
+  }, 250);
+});
+
+// Chỉ đăng ký sự kiện click một lần.
+el("choices").addEventListener("click", event => {
+  const target = event.target.closest("[data-suggestion-id]");
+  if(!target) return;
+
+  const id = Number(target.dataset.suggestionId);
+  const title = target.dataset.suggestionTitle;
+
+  chooseSuggestion(id, title);
+});
+
+function chooseSuggestion(id, title){
+  el("q").value = title;
+  el("choices").hidden = true;
+
+  const movieId = Number(id);
+
+  if(Number.isInteger(movieId) && movieId > 0){
+    openMovie(movieId);
+  }else{
+    console.error("ID phim không hợp lệ:", id);
+  }
+}
+
+document.addEventListener("click",event => {
+  if(!event.target.closest(".search-area")){
+    el("choices").hidden = true;
+  }
+});
+// =========================
+// MOVIE DETAIL
+// =========================
+
+async function openMovie(id){
+  el("landing").hidden = true;
+  el("loginPage").hidden = true;
+  el("registerPage").hidden = true;
+  el("home").hidden = true;
+  el("movieDetail").hidden = false;
+
+  el("detailContent").innerHTML = `
+    <div class="detail-loading">Đang tải thông tin phim...</div>
+  `;
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  try{
+    const movie = await api(`/movie/${Number(id)}`);
+    const tmdb = movie.tmdb || {};
+
+    const poster = movie.poster_url || "";
+    const backdrop = tmdb.backdrop_url || poster;
+
+    const runtime = tmdb.runtime
+      ? `${tmdb.runtime} phút`
+      : "Chưa cập nhật";
+
+    const releaseDate = tmdb.release_date || movie.release_year || "Chưa rõ";
+
+    const overview = movie.overview ||
+      tmdb.overview ||
+      "Hiện chưa có nội dung giới thiệu cho bộ phim này.";
+
+    const trailer = tmdb.trailer_url || "";
+
+    el("detailContent").innerHTML = `
+      <section class="detail-hero">
+
+        ${backdrop ? `
+          <img class="detail-backdrop"
+               src="${escapeHTML(backdrop)}"
+               alt=""
+               onerror="this.style.display='none'">
+        ` : ""}
+
+        <div class="detail-overlay"></div>
+
+        <div class="detail-content">
+
+          ${poster ? `
+            <img class="detail-poster"
+                 src="${escapeHTML(poster)}"
+                 alt="${escapeHTML(movie.title)}"
+                 onerror="this.style.display='none'">
+          ` : ""}
+
+          <div class="detail-info">
+
+            <div class="eyebrow">MOVIEMATCH · MOVIE DETAIL</div>
+
+            <h1>${escapeHTML(movie.title)}</h1>
+
+            <div class="detail-meta">
+              <span>${escapeHTML(releaseDate)}</span>
+              · <span>${escapeHTML(movie.genres || "Chưa rõ thể loại")}</span>
+              <br>
+              ★ ${Number(movie.average_rating || 0).toFixed(2)}
+              · ${Number(movie.count || 0)} lượt đánh giá
+              <br>
+              Thời lượng: ${escapeHTML(runtime)}
+            </div>
+
+            <div class="detail-overview">
+              ${escapeHTML(overview)}
+            </div>
+
+            <div class="detail-actions">
+              <button class="btn primary"
+                onclick="document.getElementById('trailerSection').scrollIntoView({behavior:'smooth'})">
+                ▶ Xem trailer
+              </button>
+
+              ${!isGuest ? `
+                <button class="btn" onclick="toggleLike(${Number(movie.id)})">
+                  ♡ Lưu phim
+                </button>
+              ` : ""}
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <div class="detail-body">
+
+        <section class="detail-panel" id="trailerSection">
+          <h2>Trailer phim</h2>
+
+          ${trailer ? `
+            <iframe
+              class="detail-trailer"
+              src="${escapeHTML(trailer)}"
+              title="Trailer ${escapeHTML(movie.title)}"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          ` : `
+            <div class="detail-no-trailer">
+              Hiện chưa tìm thấy trailer cho bộ phim này.
+            </div>
+          `}
+        </section>
+
+        <section class="detail-panel">
+          <h2>Thông tin phim</h2>
+          <div class="detail-meta">
+            <p><strong>Tên phim:</strong> ${escapeHTML(movie.title)}</p>
+            <p><strong>Năm phát hành:</strong> ${escapeHTML(movie.release_year || "Chưa rõ")}</p>
+            <p><strong>Ngày phát hành:</strong> ${escapeHTML(releaseDate)}</p>
+            <p><strong>Thể loại:</strong> ${escapeHTML(movie.genres || "Chưa rõ")}</p>
+            <p><strong>Thời lượng:</strong> ${escapeHTML(runtime)}</p>
+            <p><strong>IMDb ID:</strong> ${escapeHTML(movie.imdb_id || "Chưa có")}</p>
+            <p><strong>TMDB ID:</strong> ${escapeHTML(movie.tmdb_id || "Chưa có")}</p>
+          </div>
+        </section>
+
+      </div>
+    `;
+
+    if(!isGuest){
+      api("/history",{
+        method:"POST",
+        body:JSON.stringify({
+          q:"Xem chi tiết phim",
+          movie_id:Number(movie.id)
+        })
+      }).catch(error => console.warn("Không lưu được lịch sử:",error));
+    }
+
+  }catch(error){
+    el("detailContent").innerHTML = `
+      <div class="empty">
+        Không thể tải thông tin phim: ${escapeHTML(error.message)}
+      </div>
+    `;
+  }
+}
+
+function backToMovies(){
+  el("movieDetail").hidden = true;
+  el("home").hidden = false;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+async function showSimilar(id){
+  el("heading").textContent = "Những bộ phim tương tự";
+  el("sectionDescription").textContent =
+    "Các bộ phim có độ tương đồng cao với lựa chọn của bạn.";
+  el("grid").innerHTML = `<div class="empty">Đang tìm phim tương tự...</div>`;
+  try{
+    const movies = await api(`/similar/${id}`);
+    currentResults = movies;
+    renderMovies(movies);
+    if(!isGuest){
+      await api("/history",{
+        method:"POST",
+        body:JSON.stringify({q:"Phim tương tự",movie_id:id})
+      });
+    }
+    setActiveNav("");
+    document.querySelector(".section:last-child").scrollIntoView({behavior:"smooth"});
+  }catch(error){
+    el("grid").innerHTML =
+      `<div class="empty">${escapeHTML(error.message)}</div>`;
+  }
+}
+
+async function toggleLike(id){
+  try{
+    saved = await api(`/likes?i=${id}`,{method:"POST"});
+    showMessage("Đã cập nhật danh sách phim yêu thích.",true);
+  }catch(error){
+    showMessage(error.message);
+  }
+}
+
+async function rateMovie(id,value){
+  if(!value) return;
+  try{
+    await api(`/rate/${id}`,{
+      method:"POST",
+      body:JSON.stringify({rating:Number(value)})
+    });
+    showMessage("Đã lưu đánh giá của bạn.",true);
+  }catch(error){
+    showMessage(error.message);
+  }
+}
+
+async function showSaved(){
+  el("heading").textContent = "Phim đã lưu";
+  el("sectionDescription").textContent = "Danh sách phim yêu thích của bạn.";
+  try{
+    const movies = await api("/likes");
+    saved = movies;
+    renderMovies(movies);
+
+  }catch(error){
+    showMessage(error.message);
+  }
+}
+
+
+async function showHistory(){
+  activeView = "history";
+  setActiveNav("history");
+  showViewSections("history");
+
+  el("heading").textContent = "Lịch sử hoạt động";
+  el("sectionDescription").textContent =
+    "Những bộ phim và hoạt động bạn đã tương tác gần đây.";
+
+  el("grid").innerHTML =
+    `<div class="empty">Đang tải lịch sử...</div>`;
+
+  try{
+    const items = await api("/history");
+
+    el("stats").textContent =
+      `${items.length} hoạt động gần đây`;
+
+    if(!items.length){
+      el("grid").innerHTML =
+        `<div class="empty">Bạn chưa có hoạt động nào.</div>`;
+      return;
+    }
+
+    el("grid").innerHTML = `
+      <div class="history-list">
+        ${items.map(item => {
+          const keyword = item.keyword || "Hoạt động";
+          const movieId = item.movie_id
+            ? Number(item.movie_id)
+            : null;
+
+          const isMovie = movieId !== null;
+          const poster = item.poster_url || "";
+          const title = item.title ||
+            (isMovie ? `Phim #${movieId}` : keyword);
+
+          const year = item.release_year || "";
+          const date = item.created_at || item.searched_at || "";
+
+          const formattedDate = date
+            ? new Date(date).toLocaleString("vi-VN", {
+                day:"2-digit",
+                month:"2-digit",
+                year:"numeric",
+                hour:"2-digit",
+                minute:"2-digit"
+              })
+            : "";
+
+          return `
+            <article class="history-item">
+
+              ${isMovie ? `
+                <img
+                  class="history-poster"
+                  src="${escapeHTML(poster)}"
+                  alt="${escapeHTML(title)}"
+                  onerror="this.style.display='none'"
+                  data-history-movie="${movieId}"
+                >
+              ` : `
+                <div class="history-search-icon">⌕</div>
+              `}
+
+              <div class="history-info">
+
+                ${isMovie ? `
+                  <button
+                    type="button"
+                    class="history-title"
+                    data-history-movie="${movieId}">
+                    ${escapeHTML(title)}
+                  </button>
+                ` : `
+                  <button
+                    type="button"
+                    class="history-title"
+                    data-history-search="${escapeHTML(keyword)}">
+                    ${escapeHTML(keyword)}
+                  </button>
+                `}
+
+                <small>
+                  ${escapeHTML(keyword)}
+                  ${year ? " · " + escapeHTML(year) : ""}
+                </small>
+
+                <small class="history-date">
+                  ${escapeHTML(formattedDate)}
+                </small>
+
+              </div>
+
+              <span class="history-type">
+                ${isMovie ? "PHIM" : "TÌM KIẾM"}
+              </span>
+
+            </article>
+          `;
+        }).join("")}
+      </div>
+    `;
+
+    // Bấm poster hoặc tên phim để mở chi tiết.
+    el("grid").querySelectorAll("[data-history-movie]")
+      .forEach(node => {
+        node.addEventListener("click", () => {
+          openMovie(Number(node.dataset.historyMovie));
+        });
+      });
+
+    // Bấm từ khóa để tìm kiếm lại.
+    el("grid").querySelectorAll("[data-history-search]")
+  .forEach(node => {
+    node.addEventListener("click", () => {
+      const keyword = node.dataset.historySearch;
+      el("q").value = keyword;
+      searchMovies(keyword, false);
+    });
+  });
+  }catch(error){
+    el("grid").innerHTML =
+      `<div class="empty">${escapeHTML(error.message)}</div>`;
+  }
+}
+
+
+el("mainNav").addEventListener("click",event => {
+  const button = event.target.closest("button[data-view]");
+  if(!button) return;
+
+  const view = button.dataset.view;
+
+  if(view === "discover"){
+    loadCatalog();
+  }
+  else if(view === "popular"){
+    showPopular();
+  }
+  else if(view === "saved"){
+    activeView = "saved";
+    setActiveNav("saved");
+    showViewSections("saved");
+    showSaved();
+  }
+  else if(view === "history"){
+    showHistory();
+  }
+});
+
+document.querySelectorAll("[data-period]").forEach(button => {
+  button.addEventListener("click",() => loadTrending(button.dataset.period));
+});
+
+// Tự khôi phục giao diện nếu trình duyệt vẫn còn phiên hợp lệ.
+(async function init(){
+  try{
+    await loadAccount();
+  }catch(error){
+    goLanding();
+  }
+})();
+</script>
+</body>
+</html>
